@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AUDIENCES, getAudience } from "@/lib/audiences";
 import { makeHint, pickQuestions, shuffleJjg } from "@/lib/build";
-import { CUSTOM_JJG_TYPE_ID, CUSTOM_TYPE_ID, isJjg, loadCustom, toQuestion, type CustomQ } from "@/lib/custom";
+import { buildCustomTypes, loadCustom, type CustomQ } from "@/lib/custom";
 import { playSfx, setBgmUrgent, startBgm, stopBgm, type Sfx } from "@/lib/sound";
 import type { AudienceId, Level, Question, QuizType } from "@/lib/types";
 import Mascot from "./Mascot";
@@ -78,14 +78,7 @@ export default function App() {
 
   const aud = getAudience(audId);
   const TEAM_COLORS = TEAM_PALETTES[audId];
-  const customTypes: QuizType[] = useMemo(() => {
-    const plain = custom.filter((c) => !isJjg(c));
-    const jjg = custom.filter(isJjg);
-    const out: QuizType[] = [];
-    if (plain.length) out.push({ id: CUSTOM_TYPE_ID, name: "우리 반 문제", desc: "선생님이 직접 만든 문제", icon: "🏫", tone: "pink", mode: "text", prompt: "선생님이 준비한 문제예요!", questions: plain.map(toQuestion) });
-    if (jjg.length) out.push({ id: CUSTOM_JJG_TYPE_ID, name: "우리 반 진진가", desc: "선생님이 만든 진짜 둘·가짜 하나", icon: "🎭", tone: "pink", mode: "jjg", prompt: "선생님이 준비한 진진가! 가짜는 몇 번?", hintText: "진짜 문장 하나를 먼저 알려 줘요", questions: jjg.map(toQuestion) });
-    return out;
-  }, [custom]);
+  const customTypes: QuizType[] = useMemo(() => buildCustomTypes(custom), [custom]);
   const customType = customTypes.length > 0;
   const allTypes = useMemo(() => [...aud.types, ...customTypes], [aud, customTypes]);
 
