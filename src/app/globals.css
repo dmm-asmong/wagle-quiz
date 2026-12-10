@@ -272,6 +272,21 @@ input, textarea { font: inherit; color: inherit; }
 .li-a { color: var(--ink-soft); font-size: 14px; }
 .li-a b { color: var(--pink); }
 .li-btns { display: flex; gap: 6px; align-items: flex-start; flex-shrink: 0; }
+/* 직접 만든 문제: 카테고리 */
+.cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.cat-chips button { border: 1.5px solid var(--line); background: #fcfbff; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; color: var(--ink-soft); cursor: pointer; }
+.cat-chips button.on { background: var(--purple); border-color: var(--purple); color: #fff; }
+.list-head-btns { display: flex; gap: 6px; }
+.move-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 700; }
+.move-bar input[list] { flex: 1; min-width: 160px; border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 14px; background: #fcfbff; color: var(--ink); }
+.check-all { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.pill.small { padding: 7px 14px; font-size: 13px; }
+.li-check { flex-shrink: 0; margin-top: 4px; width: 17px; height: 17px; accent-color: var(--purple); }
+.q-list li .li-main { flex: 1; }
+.li-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.li-main .badge.cat-badge { color: var(--purple-d); background: #fde9f2; }
+.paste-cat { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 14px; color: var(--ink-soft); margin-bottom: 10px; }
+.paste-cat input { border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; font-size: 15px; background: #fcfbff; color: var(--ink); max-width: 420px; }
 .paste p { margin: 0 0 10px; color: var(--ink-soft); line-height: 1.6; }
 .paste code { background: #f2eeff; padding: 2px 6px; border-radius: 6px; color: var(--purple-d); }
 .paste textarea { width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
